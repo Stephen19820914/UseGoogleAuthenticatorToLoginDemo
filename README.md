@@ -1,4 +1,4 @@
-TotpLoginMvc
+TotpLoginMvc for .Net / C#
 
 A sample ASP.NET Core 8 MVC web application that shows how to add two-factor authentication (2FA) to a member login using Google Authenticator (or any TOTP-compatible app, such as Microsoft Authenticator or Authy).
 
@@ -99,7 +99,7 @@ This sample is provided as-is for educational purposes. Feel free to adapt it to
 
 
 
-TotpLoginMvc
+TotpLoginMvc for .Net / C#
 
 這是一個 ASP.NET Core 8 MVC 網頁範例，示範如何用 Google Authenticator（或任何支援 TOTP 的 App，例如 Microsoft Authenticator、Authy）為會員登入加上兩步驟驗證（2FA）。
 
