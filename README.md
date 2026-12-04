@@ -42,45 +42,6 @@ dotnet run
 
 Open the URL shown in the console (for example http://localhost:5000). NuGet packages are restored automatically on the first run.
 
-Try it out
-Click Register and create an account.
-Open Google Authenticator, tap + → Scan a QR code, and scan the code on screen.
-Enter the 6-digit code from the app to finish setup.
-Save the 10 recovery codes shown on the next page.
-Log in: enter your password, then the current code from the app.
-To test recovery, choose Use a recovery code instead on the code page.
-Project structure
-TotpLoginMvc/
-├── Program.cs                     # Services, session, cookie auth, middleware pipeline
-├── TotpLoginMvc.csproj
-├── Controllers/
-│   ├── AccountController.cs       # Register, 2FA setup, login, recovery codes, re-bind, logout
-│   └── HomeController.cs          # Home page and protected member page
-├── Models/
-│   ├── AppUser.cs                 # User entity (password hash, TOTP secret, recovery code hashes)
-│   └── AccountViewModels.cs       # Form models with validation
-├── Services/
-│   ├── TotpService.cs             # Secret generation, QR codes, code verification
-│   ├── RecoveryCodeService.cs     # Generate, hash, redeem recovery codes
-│   └── UserStore.cs               # In-memory user store (demo only)
-└── Views/
-    ├── Shared/_Layout.cshtml
-    ├── Home/                      # Index, Member
-    └── Account/                   # Register, Login, SetupTwoFactor, LoginTwoFactor,
-                                   # LoginWithRecoveryCode, RecoveryCodes
-How it works
-Login flow
- Username + password ──► correct? ──► Session: "PendingUser" (not signed in yet)
-                                              │
-                    ┌─────────────────────────┴─────────────────────────┐
-                    ▼                                                   ▼
-        6-digit code from app                                   Recovery code
-                    │                                                   │
-                    └──────────────► valid? ──► Issue auth cookie ◄─────┘
-                                                (signed in)
-
-The session only holds intermediate state, such as "registered but not yet bound" or "password OK, waiting for code". The authentication cookie is issued only after both factors pass.
-
 TOTP
 
 TotpService generates a random 160-bit secret per user and builds an otpauth:// URI:
