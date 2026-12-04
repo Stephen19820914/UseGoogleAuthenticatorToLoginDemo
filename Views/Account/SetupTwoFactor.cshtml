@@ -1,0 +1,19 @@
+@model SetupTwoFactorViewModel
+@{
+    ViewData["Title"] = "綁定 Google Authenticator";
+}
+<h2>綁定 Google Authenticator</h2>
+
+<p><strong>1.</strong> 在手機開啟 Google Authenticator，點右下角「+」→「掃描 QR 圖碼」。</p>
+<div class="qr">
+    <img src="data:image/png;base64,@Model.QrCodeBase64" alt="Google Authenticator QR Code" width="200" height="200" />
+</div>
+<p class="muted">無法掃描時，可選「輸入設定金鑰」，手動輸入：<br /><code>@Model.ManualKey</code></p>
+
+<p><strong>2.</strong> 輸入 App 上顯示的 6 位數驗證碼，完成綁定。</p>
+<form asp-action="SetupTwoFactor" method="post">
+    <input asp-for="Code" class="code" inputmode="numeric" maxlength="6"
+           autocomplete="one-time-code" placeholder="000000" autofocus />
+    <span asp-validation-for="Code"></span>
+    <button type="submit" class="btn">確認綁定</button>
+</form>

@@ -1,0 +1,13 @@
+@model VerifyCodeViewModel
+@{
+    ViewData["Title"] = "兩步驟驗證";
+}
+<h2>兩步驟驗證</h2>
+<p>請開啟手機上的 Google Authenticator，輸入目前顯示的 6 位數驗證碼。</p>
+<form asp-action="LoginTwoFactor" method="post">
+    <input asp-for="Code" class="code" inputmode="numeric" maxlength="6"
+           autocomplete="one-time-code" placeholder="000000" autofocus />
+    <span asp-validation-for="Code"></span>
+    <button type="submit" class="btn">登入</button>
+</form>
+<p class="muted" style="text-align:center"><a asp-action="Login">返回重新輸入帳號密碼</a></p>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - MyWebsite</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #f5f6f8; margin: 0; color: #222; }
+        nav { background: #1f2937; padding: 12px 20px; display: flex; gap: 16px; align-items: center; }
+        nav a, nav button { color: #fff; text-decoration: none; background: none; border: 0; font-size: 15px; cursor: pointer; padding: 0; }
+        nav .right { margin-left: auto; display: flex; gap: 16px; align-items: center; color: #cbd5e1; }
+        main { max-width: 420px; margin: 40px auto; background: #fff; padding: 28px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+        h2 { margin-top: 0; }
+        label { display: block; margin-top: 12px; font-weight: 600; font-size: 14px; }
+        input { display: block; width: 100%; padding: 10px; margin-top: 6px; box-sizing: border-box; font-size: 16px; border: 1px solid #ccc; border-radius: 6px; }
+        input.code { font-size: 24px; letter-spacing: 8px; text-align: center; }
+        .btn { display: block; width: 100%; margin-top: 18px; padding: 12px; font-size: 16px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+        .field-validation-error, .validation-summary-errors, .err { color: #c00; font-size: 14px; }
+        .validation-summary-errors ul { padding-left: 18px; margin: 8px 0; }
+        .msg { background: #e7f6ec; color: #166534; padding: 10px; border-radius: 6px; }
+        .qr { text-align: center; margin: 12px 0; }
+        code { word-break: break-all; background: #f1f1f1; padding: 2px 6px; border-radius: 4px; }
+        .muted { color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a asp-controller="Home" asp-action="Index">MyWebsite</a>
+        <div class="right">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Home" asp-action="Member">會員中心</a>
+                <span>@User.Identity.Name</span>
+                <form asp-controller="Account" asp-action="Logout" method="post" style="margin:0">
+                    <button type="submit">登出</button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login">登入</a>
+                <a asp-controller="Account" asp-action="Register">註冊</a>
+            }
+        </div>
+    </nav>
+    <main>
+        @if (TempData["Message"] is string msg) { <p class="msg">@msg</p> }
+        @if (TempData["Error"] is string err) { <p class="err">@err</p> }
+        @RenderBody()
+    </main>
+</body>
+</html>

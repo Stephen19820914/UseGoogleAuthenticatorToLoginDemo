@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "首頁";
+}
+<h2>歡迎</h2>
+<p>本站使用帳號密碼加上手機 Google Authenticator 的兩步驟驗證登入。</p>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <a class="btn" style="text-align:center" asp-controller="Home" asp-action="Member">前往會員中心</a>
+}
+else
+{
+    <a class="btn" style="text-align:center" asp-controller="Account" asp-action="Login">登入</a>
+    <p class="muted" style="text-align:center">還沒有帳號？<a asp-controller="Account" asp-action="Register">立即註冊</a></p>
+}
